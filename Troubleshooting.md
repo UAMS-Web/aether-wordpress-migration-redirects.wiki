@@ -1,0 +1,38 @@
+One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
+
+*   [The command says no redirects global set was found](#the-command-says-no-redirects-global-set-was-found)
+*   [Every line reads 0 except Skipped](#every-line-reads-0-except-skipped)
+*   [The command asks for --dedup-site](#the-command-asks-for---dedup-site)
+
+## The command says no redirects global set was found
+
+`content:generate-migration-redirects` stops, with or without `--dry-run`:
+
+```text
+No "redirects" global set was found. Create a global set with the handle "redirects" in the Control Panel, under Globals, then run the command again.
+```
+
+**Cause:** the command writes its rules to a global set with the handle `redirects`, and the site has none. `uams-web/aether-redirects` leaves creating it to the site.
+
+**Fix:** in the Control Panel, under Globals, create a global set with the handle `redirects`. It needs no fields of its own. Then run the command again.
+
+## Every line reads 0 except Skipped
+
+```text
+Skipped (existing):    4
+Wrote 0 migration redirects.
+```
+
+**Cause:** every source already has a rule, from an earlier run or written by hand. Existing rules are never overwritten.
+
+**Fix:** none is needed. To regenerate a rule, delete it from the Redirects global first.
+
+## The command asks for --dedup-site
+
+```text
+Duplicate redirect pairs carry WordPress post ids, which repeat across sites: pass --dedup-site=<handle> with the site their posts were imported into.
+```
+
+**Cause:** a pair carries a post id, and each WordPress subsite numbers its posts from the start.
+
+**Fix:** add `--dedup-site=<handle>` with the handle of the site those posts were imported into.
